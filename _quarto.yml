@@ -16,6 +16,7 @@ date: today
 date-format: long
 
 bibliography: references/refs.bib
+csl: https://www.zotero.org/styles/chicago-author-date
 
 # Colors for the slides and the poster (optional). Use hex codes in quotes.
 # Unset colors keep the University of Michigan defaults.
@@ -34,6 +35,7 @@ execute:
 format:
   pdf:
     documentclass: article
+    fontsize: 12pt
     cite-method: biblatex
     biblatexoptions:
       - authordate
@@ -50,6 +52,22 @@ format:
       - .templates/article/biblio.tex
     include-in-header:
       - file: .templates/article/backmatter.tex
+    filters:
+      - .templates/article/backmatter.lua
+      - .templates/article/refs.lua
+
+  typst:
+    margin:
+      x: 1in
+      y: 1in
+    section-numbering: "1"
+    fontsize: 12pt
+    bibliographystyle: chicago-author-date
+    # The following are very important, don't remove them
+    template-partials:
+      - .templates/article/biblio.typ
+    include-in-header:
+      - file: .templates/article/backmatter.typ
     filters:
       - .templates/article/backmatter.lua
       - .templates/article/refs.lua
