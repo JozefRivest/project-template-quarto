@@ -36,10 +36,15 @@
   doc
 }
 
-// Part title: centered, large, bold. `extra` is appended after a colon.
-#let backmatter-title(it, extra: none, size: 1.7em) = {
+// Size of the body text, recorded by start-appendix and start-supplementary
+// (inside a heading, 1em is the heading's size, not the body's).
+#let backmatter-body-size = state("backmatter-body-size", 11pt)
+
+// Part title: centered, bold, the size of the paper title (1.5 times the body
+// text). `extra` is appended after a colon.
+#let backmatter-title(it, extra: none) = {
   set par(justify: false)
-  align(center, text(size: size, weight: "bold", hyphenate: false, {
+  context align(center, text(size: 1.5 * backmatter-body-size.get(), weight: "bold", hyphenate: false, {
     it.body
     if extra != none [: #extra]
   }))
@@ -56,6 +61,7 @@
     counter(heading).update(0)
   }
   pagebreak(weak: true)
+  context backmatter-body-size.update(text.size)
   doc
 }
 
@@ -70,8 +76,9 @@
   pagebreak(weak: true)
   set page(numbering: "S-1")
   counter(page).update(1)
+  context backmatter-body-size.update(text.size)
   show label(id): it => {
-    backmatter-title(it, extra: paper-title, size: 1.3em)
+    backmatter-title(it, extra: paper-title)
     counter(heading).update(0)
     // Table of contents covering only the supplementary materials
     outline(
