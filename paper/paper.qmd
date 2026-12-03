@@ -1,6 +1,6 @@
 ---
 title: "Thirsty Engines: Cylinders, Horsepower, and the Eternal Search for a Gas Station"
-format: typst
+format: pdf
 ---
 
 {{< include 0_introduction.qmd >}}
